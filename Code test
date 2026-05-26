@@ -1,0 +1,24 @@
+String rep = gsm.sendATCommand("AT"); 
+  Serial.println(rep); 
+  canvas.drawString("Test AT OK", 10, 35); 
+  canvas.pushCanvas(0, 0, UPDATE_MODE_GC16); 
+
+  Serial.print("is Module Registered to Network?... "); 
+  Serial.println(sms.isRegistered()); 
+  delay(1000); 
+
+  Serial.print("Signal Quality... "); 
+  Serial.println(sms.signalQuality()); 
+  delay(1000); 
+
+  Serial.print("Operator Name... "); 
+  Serial.println(sms.operatorNameFromSim()); 
+  delay(1000); 
+
+  Serial.print("Init SMS... "); 
+  Serial.println(sms.initSMS());  // 
+  delay(1000); 
+
+  Serial.print("List Unread SMS... "); 
+  Serial.println(sms.list(true));  //  
+  delay(1000); 
